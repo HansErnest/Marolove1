@@ -3,22 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Words From My Heart 💖</title>
+<title>Be My Valentine 💖</title>
 
 <style>
   body {
     margin: 0;
-    min-height: 100vh;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #ffe6ea;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #ffe6ea;
-    font-family: Georgia, serif;
+    overflow: hidden;
+    text-align: center;
   }
 
-  .container {
-    max-width: 90vw;
-    text-align: center;
+  .screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 8vw;
+    color: #e60073;
+    margin-bottom: 6vw;
+  }
+
+  button {
+    padding: 3vw 6vw;
+    font-size: 5vw;
+    border: none;
+    border-radius: 6vw;
+    margin: 2vw;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ccc;
+  }
+
+  /* Hidden screens */
+  #finalScreen {
+    display: none;
+    background: #ffe6ea;
   }
 
   /* Polaroid */
@@ -27,13 +64,13 @@
     padding: 4vw;
     border-radius: 3vw;
     box-shadow: 0 3vw 8vw rgba(0,0,0,0.25);
+    max-width: 85vw;
     margin-bottom: 6vw;
   }
 
   .polaroid img {
     width: 100%;
     border-radius: 2vw;
-    display: block;
   }
 
   .caption {
@@ -45,51 +82,84 @@
   /* Letter */
   .letter {
     background: #fff5e6;
-    padding: 8vw 6vw;
+    padding: 7vw 6vw;
     border-radius: 4vw;
+    max-width: 90vw;
     box-shadow: 0 2vw 6vw rgba(0,0,0,0.2);
   }
 
   .letter h2 {
-    font-family: Arial, sans-serif;
-    color: #e60000;
     font-size: 6vw;
+    color: #e60000;
     letter-spacing: 0.2em;
-    margin-bottom: 5vw;
+    margin-bottom: 4vw;
   }
 
   .letter p {
-    font-size: 4.6vw;
+    font-family: Georgia, serif;
+    font-size: 4.5vw;
     line-height: 1.7;
     color: #333;
   }
 
   @media (min-width: 600px) {
-    .caption { font-size: 1.3em; }
-    .letter h2 { font-size: 2.5em; }
+    h1 { font-size: 3em; }
+    button { font-size: 1.3em; }
+    .caption { font-size: 1.2em; }
+    .letter h2 { font-size: 2.3em; }
     .letter p { font-size: 1.2em; }
   }
 </style>
 </head>
 
 <body>
-  <div class="container">
 
-    <div class="polaroid">
-      <img src="https://i.postimg.cc/8cvrVmpN/4474595036267963101.png" alt="Laura">
-      <div class="caption">Laura 💕</div>
-    </div>
+<!-- Valentine Screen -->
+<div class="screen" id="valentineScreen">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
 
-    <div class="letter">
-      <h2>WORDS FROM MY HEART</h2>
-      <p>
-        I just wanted to remind you how much you mean to me. Every day with you feels warmer, brighter, and a little more magical.<br><br>
-        Thank you for the laughs, the late nights, and the quiet moments in between. No matter where life takes us, you are my favourite place to return to.<br><br>
-        I'm so grateful for you. Always.<br>
-        I love you so much
-      </p>
-    </div>
+<!-- Final Screen -->
+<div class="screen" id="finalScreen">
 
+  <div class="polaroid">
+    <img src="https://i.postimg.cc/8cvrVmpN/4474595036267963101.png" alt="Laura">
+    <div class="caption">Laura 💕</div>
   </div>
+
+  <div class="letter">
+    <h2>WORDS FROM MY HEART</h2>
+    <p>
+      I just wanted to remind you how much you mean to me. Every day with you feels warmer, brighter, and a little more magical.<br><br>
+      Thank you for the laughs, the late nights, and the quiet moments in between. No matter where life takes us, you are my favourite place to return to.<br><br>
+      I'm so grateful for you. Always.<br>
+      I love you so much
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const valentineScreen = document.getElementById("valentineScreen");
+  const finalScreen = document.getElementById("finalScreen");
+
+  let noScale = 1;
+
+  noBtn.addEventListener("click", () => {
+    noScale -= 0.15;
+    if (noScale < 0.2) noScale = 0.2;
+    noBtn.style.transform = `scale(${noScale})`;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    valentineScreen.style.display = "none";
+    finalScreen.style.display = "flex";
+  });
+</script>
+
 </body>
 </html>
