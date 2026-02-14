@@ -8,30 +8,31 @@
 <style>
   body {
     margin: 0;
-    height: 100vh;
     font-family: Arial, sans-serif;
     background: #ffe6ea;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
     text-align: center;
   }
 
   .screen {
-    position: absolute;
-    width: 100%;
-    height: 100%;
+    min-height: 100vh;
+    padding: 10vw 5vw;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   h1 {
     font-size: 8vw;
     color: #e60073;
+    margin-bottom: 4vw;
+  }
+
+  .reaction {
+    font-size: 4.5vw;
+    color: #b30059;
     margin-bottom: 6vw;
+    min-height: 6vw;
   }
 
   button {
@@ -52,37 +53,39 @@
     background: #ccc;
   }
 
-  /* Hidden screens */
+  /* FINAL SCREEN */
   #finalScreen {
     display: none;
     background: #ffe6ea;
   }
 
-  /* Polaroid */
+  /* POLAROID STYLE */
   .polaroid {
     background: white;
-    padding: 4vw;
-    border-radius: 3vw;
+    padding: 4vw 4vw 7vw;
+    border-radius: 2vw;
     box-shadow: 0 3vw 8vw rgba(0,0,0,0.25);
     max-width: 85vw;
-    margin-bottom: 6vw;
+    margin-bottom: 8vw;
   }
 
   .polaroid img {
     width: 100%;
-    border-radius: 2vw;
+    border-radius: 1vw;
+    display: block;
   }
 
   .caption {
-    margin-top: 3vw;
+    margin-top: 4vw;
     font-size: 5vw;
     color: #e60073;
+    font-family: "Comic Sans MS", cursive;
   }
 
-  /* Letter */
+  /* LETTER */
   .letter {
     background: #fff5e6;
-    padding: 7vw 6vw;
+    padding: 8vw 6vw;
     border-radius: 4vw;
     max-width: 90vw;
     box-shadow: 0 2vw 6vw rgba(0,0,0,0.2);
@@ -91,19 +94,26 @@
   .letter h2 {
     font-size: 6vw;
     color: #e60000;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
     margin-bottom: 4vw;
   }
 
   .letter p {
     font-family: Georgia, serif;
-    font-size: 4.5vw;
-    line-height: 1.7;
+    font-size: 4.6vw;
+    line-height: 1.8;
     color: #333;
+  }
+
+  .restart {
+    margin-top: 6vw;
+    font-size: 4vw;
+    color: #999;
   }
 
   @media (min-width: 600px) {
     h1 { font-size: 3em; }
+    .reaction { font-size: 1.2em; }
     button { font-size: 1.3em; }
     .caption { font-size: 1.2em; }
     .letter h2 { font-size: 2.3em; }
@@ -114,14 +124,19 @@
 
 <body>
 
-<!-- Valentine Screen -->
+<!-- VALENTINE SCREEN -->
 <div class="screen" id="valentineScreen">
   <h1>Will you be my Valentine? 💕</h1>
+
+  <div class="reaction" id="reactionText">
+    No was never an option 😌
+  </div>
+
   <button id="yesBtn">Yes 💖</button>
   <button id="noBtn">No 😢</button>
 </div>
 
-<!-- Final Screen -->
+<!-- FINAL SCREEN -->
 <div class="screen" id="finalScreen">
 
   <div class="polaroid">
@@ -139,25 +154,53 @@
     </p>
   </div>
 
+  <div class="restart">
+    (Double tap anywhere to restart 💞)
+  </div>
+
 </div>
 
 <script>
   const noBtn = document.getElementById("noBtn");
   const yesBtn = document.getElementById("yesBtn");
+  const reactionText = document.getElementById("reactionText");
   const valentineScreen = document.getElementById("valentineScreen");
   const finalScreen = document.getElementById("finalScreen");
 
   let noScale = 1;
+  let clickCount = 0;
+
+  const reactions = [
+    "No was never an option 😌",
+    "Try again 😏",
+    "That button is lying to you 👀",
+    "Be serious right now 😭",
+    "Why are you like this 💀",
+    "Just press YES already 💖"
+  ];
 
   noBtn.addEventListener("click", () => {
-    noScale -= 0.15;
-    if (noScale < 0.2) noScale = 0.2;
+    clickCount++;
+    noScale -= 0.12;
+    if (noScale < 0.25) noScale = 0.25;
     noBtn.style.transform = `scale(${noScale})`;
+    reactionText.textContent =
+      reactions[Math.min(clickCount, reactions.length - 1)];
   });
 
   yesBtn.addEventListener("click", () => {
     valentineScreen.style.display = "none";
     finalScreen.style.display = "flex";
+  });
+
+  /* DOUBLE TAP TO RESTART */
+  let lastTap = 0;
+  document.addEventListener("touchend", () => {
+    const now = new Date().getTime();
+    if (now - lastTap < 300) {
+      location.reload();
+    }
+    lastTap = now;
   });
 </script>
 
